@@ -1,6 +1,7 @@
 ## General Structure
 
-Open up the Player Scene (Scenes/Characters/Player.tscn) in Godot and you will see that the node tree is incredibly messy and doesn't make much sense, this is partly because
+To create a new character create a new inherited scene (Click Scene, top left, and New Inherited Scene) and inherit from the Player Scene (Scenes/Characters/Player.tscn) th and you will see that the node tree is incredibly messy and doesn't make much sense, this is partly because
+
 1. It doesn't
 2. It doesn't
 3. I can't be bothered to clean it up
@@ -10,3 +11,32 @@ The root node (Player - KinematicBody2D) contains all the values needed to make 
 The player scene contains a Sprite whose texture can be changed and a CollisionShape2D whose shape can be changed to change the character's hitbox.
 
 You can extend the player script if you wish to add further functionality but it's not recommended (Don't come crying to me if you break the networking)
+
+## Weapons
+
+There are 2 weapons in Bad Stars, Guns and Melee. To add a weapon to a character (and you must do this if you want them to work) just instance the weapon scene as a child of the Player root node.
+
+To make weapons you must create a new inherited scene from the weapon type
+
+### Guns
+
+The Gun Scene contains a Position2D called Muzzle, the bullets being shot will be created here. Bare in mind the gun rotates around the central Gun Node2D root node. A Sprite can be added and given a gun image. Bare in mind that 0 degrees is straight to the right and that is where the gun should point.
+
+Th Cooldown Timer is how much time passes before the player can shoot again, the Reload is timer is the time it takes for them to reload 1 ammo. Don't touch the AimLin2D. Srsly. Don't touch it. Don't even click it, it WILL break.
+
+The Gun root Node2D has some editable values which kind of explain themselves, MaxAmmo is the max ammo and Distance is how far the bullets will travel (in pixels) before being destroyed.
+
+Like the player scene the script of the Gun can be extended for more functionality but unless you know what your are doing don't mess with it.
+
+### Melee
+
+First of all, yes I know that calling Melee weapons just "Melee" is grammatically incorrect. Second of all, Melee weapons are basically the same as Guns. Create a inherited scene from Melee.tscn to make a new one. They have a Cooldown and Reload just like Guns and have a MaxAmmo value. But they also have a Range Area2D node which is the are in which damage is done. The CollisionShape2D of these ares can be edited. Melee weapons have a Damage variable and a Distance Variable. The Distance variable is the length of the Aim line when aiming.
+
+###Bullets
+
+Guns require bullets to be fired (Duh) and to create new bullets you will have to, you guessed it inherit the Bullet scene. The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed and damage values. That's it. Lots of extra can be added by extending the script but that's not covered here.
+
+##Putting it all together
+
+So you've got a player
+
