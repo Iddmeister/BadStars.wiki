@@ -32,11 +32,42 @@ Like the player scene the script of the Gun can be extended for more functionali
 
 First of all, yes I know that calling Melee weapons just "Melee" is grammatically incorrect. Second of all, Melee weapons are basically the same as Guns. Create a inherited scene from Melee.tscn to make a new one. They have a Cooldown and Reload just like Guns and have a MaxAmmo value. But they also have a Range Area2D node which is the are in which damage is done. The CollisionShape2D of these ares can be edited. Melee weapons have a Damage variable and a Distance Variable. The Distance variable is the length of the Aim line when aiming.
 
-###Bullets
+### Bullets
 
 Guns require bullets to be fired (Duh) and to create new bullets you will have to, you guessed it inherit the Bullet scene. The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed and damage values. That's it. Lots of extra can be added by extending the script but that's not covered here.
 
-##Putting it all together
+## Putting it all together
 
-So you've got a player
+So you've got a player, a weapon and maybe bullets. What now? Well now a bunch of complicated stuff that does some weird backend stuff to make the character work. First of all, Find Globals.gd in Scripts. You will see some values at the top:
+`enum characters {CLOT, SHMELLY, YEETA, SALMON}`
+
+You need to add your character to this
+
+e.g Your character is called Epic Man, add it as EPICMAN:
+
+`enum characters {CLOT, SHMELLY, YEETA, SALMON, EPICMAN}`
+
+after you've done this you need to add the character to the characterInfo dictionary in Globals
+
+The entry should look like this:
+
+`characters.EPICMAN: {"poolSize":30, "bulletPath":"Scenes/Bullets/EpicBullet.tscn", "playerPath":"res://Scenes/Characters/EpicMan.tscn"}`
+
+There's a few things to unpack here
+
+The poolsize value is the amount of bullets needed by the characters. Bullets are loaded into memory before the game starts so this value is needed unless your character is melee. The bulletPath is the path the players bullet scene, can be left blank if melee. The playerPath is the path to the character scene
+
+Almost done!
+
+Some information will have to be added to the MainMenu.gd script to make the character show up in selection. In the main menu script add a new entry to the characters dictionary:
+
+`Globals.characters.EPICMAN:{"icon":"res://Graphics/Characters/EpicManSprite.png", "info":"Epic Man: Very Epic"}`
+
+The name of the entry (Globals.characters.EPICMAN) should be the same as the enum you added into globals with EPICMAN replaced by your name. icon is the path to the image to be displayed in selection and info is just a description of the character.
+
+## All Done!
+
+You should now have a brand spanking new character added to Bad Stars. If it's not working then look back at this wiki and try and find something u missed, if it still doesn't work or if you have any questions or want me to elaborate or explain anything then you can contact me and I'll try and help.
+
+
 
