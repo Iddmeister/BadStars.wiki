@@ -36,6 +36,11 @@ First of all, yes I know that calling Melee weapons just "Melee" is grammaticall
 
 Guns require bullets to be fired (Duh) and to create new bullets you will have to, you guessed it inherit the Bullet scene. The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed and damage values. That's it. Lots of extra can be added by extending the script but that's not covered here.
 
+### Supers
+
+Every character requires a super to work (otherwise everything will break) Super require custom code so you can just instance the default super from "Scenes/Supers/Super.tscn" in the Player scene. To add functionality to the super you must create a new inherited scene from "Super.tscn" and instance that in the player scene rather than the default one. You can then edit the new super scene however you want but if you don;t know how then just leave the super blank and create an issue and I can do it for you.
+
+
 ## Putting it all together
 
 So you've got a player, a weapon and maybe bullets. What now? Well now a bunch of complicated stuff that does some weird backend stuff to make the character work. First of all, Find Globals.gd in Scripts. You will see some values at the top:
