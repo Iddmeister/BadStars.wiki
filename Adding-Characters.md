@@ -38,7 +38,7 @@ Guns require bullets to be fired (Duh) and to create new bullets you will have t
 
 ### Supers
 
-Every character requires a super to work (otherwise everything will break) Super require custom code so you can just instance the default super from "Scenes/Supers/Super.tscn" in the Player scene. To add functionality to the super you must create a new inherited scene from "Super.tscn" and instance that in the player scene rather than the default one. You can then edit the new super scene however you want but if you don;t know how then just leave the super blank and create an issue and I can do it for you.
+Every character requires a super to work (otherwise everything will break) Super require custom code so you can just instance the default super from "Scenes/Supers/Super.tscn" in the Player scene. To add functionality to the super you must create a new inherited scene from "Super.tscn" and instance that in the player scene rather than the default one. You can then edit the new super scene however you want but if you don't know how then just leave the super blank and create an issue and I can do it for you.
 
 
 ## Putting it all together
