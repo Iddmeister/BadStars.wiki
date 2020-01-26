@@ -8,6 +8,8 @@ To create a new character create a new inherited scene (Click Scene, top left, a
 
 The root node (Player - KinematicBody2D) contains all the values needed to make simple characters, they're all pretty self explanatory, the weapon path it just the nodepath to the weapon (Gun or Melee used bu the player)
 
+[[https://github.com/Iddmeister/BadStarsWiki/blob/master/PlayerTree.png]]
+
 The player scene contains a Sprite whose texture can be changed and a CollisionShape2D whose shape can be changed to change the character's hitbox.
 
 You can extend the player script if you wish to add further functionality but it's not recommended (Don't come crying to me if you break the networking)
