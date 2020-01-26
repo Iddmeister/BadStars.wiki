@@ -34,7 +34,7 @@ First of all, yes I know that calling Melee weapons just "Melee" is grammaticall
 
 ### Bullets
 
-Guns require bullets to be fired (Duh) and to create new bullets you will have to, you guessed it inherit the Bullet scene. The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed and damage values. That's it. Lots of extra can be added by extending the script but that's not covered here.
+Guns require bullets to be fired (Duh) and to create new bullets you will have to, you guessed it inherit the Bullet scene. The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed and damage values. You also have Poison and Slowdown values. Poison Damage is the amount of damage done by poison and the Poison Length is the amount of times the poison is triggered, **not the amount of time the poison lasts**. Slowdown amount is the speed players are set to when hit by the bullet and Slowdown length is the amount of time the slowdown lasts for. Lots of extra can be added by extending the script but that's not covered here.
 
 ### Supers
 
