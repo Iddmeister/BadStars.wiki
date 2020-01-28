@@ -74,11 +74,11 @@ after you've done this you need to add the character to the characterInfo dictio
 
 The entry should look like this:
 
-`characters.EPICMAN: {"poolSize":30, "bulletPath":"Scenes/Bullets/EpicBullet.tscn", "playerPath":"res://Scenes/Characters/EpicMan.tscn"}`
+`characters.EPICMAN: {"name":"Epic Man", "poolSize":30, "bulletPath":"Scenes/Bullets/EpicBullet.tscn", "playerPath":"res://Scenes/Characters/EpicMan.tscn"}`
 
 There's a few things to unpack here
 
-The poolsize value is the amount of bullets needed by the characters. Bullets are loaded into memory before the game starts so this value is needed unless your character is melee. The bulletPath is the path the players bullet scene, can be left blank if melee. The playerPath is the path to the character scene
+Firstly the name which is the name of the character (duh), the poolsize value is the amount of bullets needed by the characters. Bullets are loaded into memory before the game starts so this value is needed unless your character is melee. The bulletPath is the path the players bullet scene, can be left blank if melee. The playerPath is the path to the character scene
 
 Almost done!
 
