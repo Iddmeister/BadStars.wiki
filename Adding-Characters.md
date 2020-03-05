@@ -58,6 +58,13 @@ The bullet scene is pretty simple. Sprite - image, collisonshape - hitbox, speed
 
 Every character requires a super to work (otherwise everything will break) Super require custom code so you can just instance the default super from "Scenes/Supers/Super.tscn" in the Player scene. To add functionality to the super you must create a new inherited scene from "Super.tscn" and instance that in the player scene rather than the default one. You can then edit the new super scene however you want but if you don't know how then just leave the super blank and create an issue and I can do it for you.
 
+Supers also have a few default values:
+
+* Max Charge - the amount of damage needed to be done for the super to be charged
+* Damage Multiplier - Multiplied by the amount of damage done, eg 50 damage * 0.5 damage multiplier becomes 25 damage making super charge slower. This and Max Charge are used to control how fast supers charge.
+* Self Charge and Self Charge Amount - These control whether the super self charges and by how much, there is also a SelfCharge timer which controls how much time passes in between self charging
+* Emit message and Super message control whether a message appears in the log when the super is used and what the message is.
+
 
 ## Putting it all together
 
